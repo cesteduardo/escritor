@@ -1431,6 +1431,9 @@ function paraHTML(md, raiz = true){
     // listas
     if ((m = l.match(/^(\s*)([-*+]|\d{1,9}[.)])\s+/))){
       const ordenada = /\d/.test(m[2]);
+      // Itens separados por linha em branco viram listas distintas; o
+      // número escrito no primeiro item diz onde esta lista começa.
+      const inicio = ordenada ? parseInt(m[2], 10) : 1;
       const itens = [];
       while (i < linhas.length){
         const mm = linhas[i].match(/^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/);
@@ -1445,7 +1448,7 @@ function paraHTML(md, raiz = true){
         }
         itens.push(`<li>${inline(partes.join(' '))}</li>`);
       }
-      out.push(ordenada ? `<ol>${itens.join('')}</ol>` : `<ul>${itens.join('')}</ul>`);
+      out.push(ordenada ? `<ol${inicio !== 1 ? ` start="${inicio}"` : ''}>${itens.join('')}</ol>` : `<ul>${itens.join('')}</ul>`);
       continue;
     }
 
@@ -1752,7 +1755,7 @@ function avisar(msg, ms = 1900){
    a pessoa fechou pelo Esc, pelo X do fundo ou pelo Cancelar.
    ═══════════════════════════════════════════════════════════ */
 
-const VERSAO = '2.8.5';
+const VERSAO = '2.8.6';
 const REPO   = 'https://github.com/cesteduardo/escritor';
 
 let folha = null, resolverFolha = null, focoAntesDaFolha = null;

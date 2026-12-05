@@ -1,4 +1,4 @@
-# Escritor 2.8.5
+# Escritor 2.8.6
 
 Um caderno de escrita e estudo em Markdown, no espírito do [iA Writer](https://ia.net/writer): folha limpa, barra que some enquanto você escreve, Markdown realçado sem transformar o texto. A versão 2.0 transforma a folha única num caderno: várias notas, grifo e notas de rodapé no botão direito, imagens coladas, pasta do Obsidian e uma interface inteira redesenhada no estilo do macOS e do GNOME.
 
@@ -36,6 +36,7 @@ Os pacotes podem ser gerados pelo GitHub Actions sempre que algo muda em `deskto
 
 ## Na 2.8
 
+- **Listas numeradas seguem a conta (2.8.6):** na leitura, itens numerados separados por linha em branco (ou por um título, como em “1. … / 2. … / Personagem / 3. …”) viravam listas separadas e todas recomeçavam em 1. Agora cada lista começa no número escrito no primeiro item.
 - **Foco com exemplo em texto (2.8.5):** os cartões do menu Foco mostram um trecho de texto na fonte do documento, com a frase, o parágrafo ou a linha em foco nítidos e o resto recuado, como as páginas em miniatura do Personalizar. Antes eram tracinhos cinza.
 - **Abre de primeira (2.8.4):** da segunda visita em diante o Escritor às vezes não abria (o navegador mostrava erro e só funcionava tentando de novo). O service worker guardava a página pelo nome `index.html`, e o servidor do site responde a esse nome com um redirecionamento para a pasta; uma página redirecionada servida do cache o navegador recusa. Agora a página é guardada pela pasta (`./`), e qualquer resposta que tenha vindo de um redirecionamento é limpa antes de ser entregue. O cache antigo é trocado sozinho na próxima abertura.
 - **Celular, segunda revisão (2.8.2):** a barra de **Buscar e substituir** passava da tela (as setas, o Aa, o ab| e o × ficavam de fora); no celular ela tem agora três linhas, com a contagem dentro do campo. O **Documento** não pula mais de altura ao trocar de aba. O rodapé não quebra em duas linhas quando aparecem os comentários: no estreito o balão fica só com o número e o "salvo" só com o ponto verde. O botão direito perdeu os atalhos de teclado em tela de toque, e no celular a seção **Atalhos** sai do Personalizar.
