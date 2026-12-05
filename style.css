@@ -2127,6 +2127,9 @@ body:is([data-theme="escuro"],[data-theme="noite"],[data-theme="grafite"],[data-
 /* Notas | Lixeira, no alto da lista */
 .notas-abas{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
 .notas-abas .aj-seg small{ margin-left:.4rem; }
+/* as duas abas com a mesma largura: a mais larga dita o tamanho */
+.notas-abas .aj-seg{ display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; }
+.notas-abas .aj-seg [role=radio]{ min-width:96px; }
 .notas-esvaziar{ color:var(--c-erro) !important; }
 .notas-esvaziar[data-confirmar]{ background:var(--c-erro) !important; color:#fff !important; }
 .notas-esvaziar svg{ width:15px; height:15px; }
