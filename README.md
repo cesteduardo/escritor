@@ -1,4 +1,4 @@
-# Escritor 2.8.7
+# Escritor 2.9.0
 
 Um caderno de escrita e estudo em Markdown, no espírito do [iA Writer](https://ia.net/writer): folha limpa, barra que some enquanto você escreve, Markdown realçado sem transformar o texto. A versão 2.0 transforma a folha única num caderno: várias notas, grifo e notas de rodapé no botão direito, imagens coladas, pasta do Obsidian e uma interface inteira redesenhada no estilo do macOS e do GNOME.
 
@@ -21,18 +21,33 @@ O Escritor pode virar um aplicativo, com ícone próprio, janela própria e sem 
 
 **Como programa de computador:** os pacotes abaixo saem da pasta `desktop/` e, com o GitHub Actions ativo na conta, são publicados sozinhos na [página de lançamentos](https://github.com/cesteduardo/escritor/releases).
 
+**No Linux, com um comando:** baixa o último lançamento e põe o Escritor no menu de aplicativos, só para o seu usuário (sem `sudo`). A cor no fim é o ícone; sem ela, fica o de sempre. Rodar de novo atualiza para a versão mais nova.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/cesteduardo/escritor/main/desktop/instalar-linux.sh | bash -s vermelho
+```
+
+Cores: `original`, `vermelho`, `amarelo`, `preto`, `creamy`, `marrom`, `roxo`, `azul`, `turquesa`. Para tirar: `… | bash -s -- --remover` (as notas ficam).
+
 | Sistema | Arquivo | Como usar |
 | --- | --- | --- |
-| Linux (qualquer distribuição) | `Escritor-2.8.2-linux-x86_64.AppImage` | `chmod +x` no arquivo e dois cliques |
-| Linux (Debian, Ubuntu, Mint) | `Escritor-2.8.2-linux-amd64.deb` | `sudo apt install ./Escritor-2.8.2-linux-amd64.deb` |
-| Windows 10 e 11 | `Escritor-2.8.2-windows-x64.zip` | extraia a pasta e abra o `Escritor.exe` |
-| Windows 10 e 11 | `Escritor-2.8.2-windows-instalador.exe` | instalador com atalho no menu Iniciar (só nos lançamentos gerados no Windows) |
+| Linux (qualquer distribuição) | `Escritor-2.9.0-linux-x86_64.AppImage` | `chmod +x` no arquivo e dois cliques, ou o comando acima |
+| Linux (Debian, Ubuntu, Mint) | `Escritor-2.9.0-linux-amd64.deb` | `sudo apt install ./Escritor-2.9.0-linux-amd64.deb` |
+| Windows 10 e 11 | `Escritor-2.9.0-windows-x64.zip` | extraia a pasta e abra o `Escritor.exe` |
+| Windows 10 e 11 | `Escritor-*-windows-instalador.exe` | instalador com atalho no menu Iniciar (só nos lançamentos gerados no Windows) |
+
+**Ícone do programa:** no Escritor instalado, **Personalizar → Sons → Ícone do programa** troca o ícone pelo de qualquer switch da aba Sons, ou volta ao de sempre. Vale na hora para a janela e para o atalho: no Linux o Escritor grava o próprio atalho em `~/.local/share/applications/escritor.desktop`; no Windows atualiza os atalhos "Escritor" do menu Iniciar e da Área de Trabalho, quando existem. No navegador essa opção não aparece.
 
 O programa de computador guarda as notas dentro dele, separadas das do navegador: para levar notas de um para o outro, exporte e abra, ou ligue os dois à mesma pasta do Obsidian. Arquivos `.md` e `.txt` abertos pelo sistema (**Abrir com → Escritor**) entram como nota nova.
 
-Os pacotes podem ser gerados pelo GitHub Actions sempre que algo muda em `desktop/` (para uma versão nova, suba o número em `desktop/package.json`); os da 2.8.2 foram gerados à mão e postos na página de lançamentos, porque o Actions estava parado na conta. Para gerá-los você mesmo, dentro de `desktop/`: `npm install`, depois `npm run linux` ou `npm run windows`. O instalador `.exe` do Windows só se gera no próprio Windows ou com o Wine instalado (`npm run windows-instalador`); sem ele, no Linux sai o `.zip`.
+Os pacotes podem ser gerados pelo GitHub Actions sempre que algo muda em `desktop/` (para uma versão nova, suba o número em `desktop/package.json`); os da 2.8.2 e da 2.9.0 foram gerados à mão e postos na página de lançamentos, porque o Actions estava parado na conta. Para gerá-los você mesmo, dentro de `desktop/`: `npm install`, depois `npm run linux` ou `npm run windows`. O instalador `.exe` do Windows só se gera no próprio Windows ou com o Wine instalado (`npm run windows-instalador`); sem ele, no Linux sai o `.zip`.
 
 ---
+
+## Na 2.9
+
+- **Ícone de switch (2.9.0):** o programa de computador ganhou a escolha do ícone, em **Sons → Ícone do programa**: o de sempre ou um dos oito switches, no mesmo desenho dos cartões de som. A troca muda a janela e o atalho do sistema na hora. Os ícones saem de `desktop/icones-switch.js` (`npm run icones`), que lê as cores da lista de switches do `sons.js`.
+- **Instalação pelo terminal no Linux:** `desktop/instalar-linux.sh` baixa o AppImage do último lançamento, instala só para o usuário e já escolhe o ícone (`escritor --icone=vermelho` faz o mesmo sem abrir a janela).
 
 ## Na 2.8
 

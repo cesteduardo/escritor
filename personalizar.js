@@ -327,6 +327,7 @@ function montar(){
       topo.append(desenhoDoSwitch(s), txt);
       return [topo, el('small', 'aj-sw-dica', s.dica)];
     }, (id) => { prefs.sons = true; mudar('switch', id); SONS.preparar(); });
+    montarIcone();
   }
   $('#rngSom').oninput = (e) => { prefs.somVolume = +e.target.value; salvarPrefs(); if (SONS) SONS.volume(); pintarVolume(); };
 
@@ -381,6 +382,32 @@ function desenhoDoSwitch(s){
     `<g class="aj-sw-haste"><rect x="12.5" y="14" width="23" height="23" rx="5" fill="${s.haste}" stroke="${traco}"/>` +
     `<path d="M21.6 16.5h4.8v6.1h6.1v4.8h-6.1v6.1h-4.8v-6.1h-6.1v-4.8h6.1z" fill="${escura ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.42)'}" stroke="${escura ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.18)'}" stroke-width=".8"/></g>`;
   return svg;
+}
+/* Ícone do programa: só no Escritor instalado no computador (o Electron
+   põe a ponte escritorPrograma na página). A escolha fica com o programa,
+   que troca a janela e o atalho do sistema; não entra nas preferências. */
+function montarIcone(){
+  const prog = window.escritorPrograma;
+  if (!prog) return;
+  const caixa = $('#optIcone');
+  const marcar = (id) => caixa.querySelectorAll('[role=radio]').forEach(b => {
+    const sim = b.dataset.v === id;
+    b.setAttribute('aria-checked', String(sim));
+    b.tabIndex = sim ? 0 : -1;
+  });
+  prog.icone().then(({ atual, opcoes }) => {
+    const itens = [['original', 'Escritor', 'O ícone de sempre'],
+      ...SONS.SWITCHES.filter(s => opcoes.includes(s.id)).map(s => [s.id, s.nome, `O switch ${s.nome}`])];
+    caixa.replaceChildren(...itens.map(([id, nome, dica]) => {
+      const img = el('img', 'aj-ic-img');
+      img.src = id === 'original' ? 'icons/escritor.svg' : `icons/switches/${id}.svg`;
+      img.alt = ''; img.width = img.height = 48; img.draggable = false;
+      return botao([img, el('span', null, nome)], { role: 'radio', 'data-v': id, title: dica },
+        () => prog.trocarIcone(id).then(marcar).catch(() => {}));
+    }));
+    marcar(atual);
+    caixa.closest('.aj-linha').hidden = false;
+  }).catch(() => {});
 }
 function pintarVolume(){
   $('#rngSom').value = prefs.somVolume;
@@ -671,6 +698,7 @@ function filtrar(){
     const daSecao = !termos.length || bate(s.querySelector('h3').textContent + ' ' + (s.dataset.busca || ''));
     let algum = false;
     s.querySelectorAll('.aj-linha, .aj-chave, .aj-estilos').forEach(u => {
+      if (u.hidden) return;                // o que não existe aqui (o ícone, no navegador) não conta
       const sim = daSecao || bate((u.dataset.busca || '') + ' ' + u.textContent);
       u.classList.toggle('aj-fora', !sim);
       if (sim) algum = true;

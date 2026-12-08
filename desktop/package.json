@@ -2,13 +2,14 @@
   "name": "escritor",
   "productName": "Escritor",
   "desktopName": "escritor.desktop",
-  "version": "2.8.2",
+  "version": "2.9.0",
   "description": "Caderno de escrita e estudo em Markdown",
   "author": "GR Brands <contato@grbrands.com.br>",
   "homepage": "https://cesteduardo.github.io/escritor/",
   "license": "MIT",
   "main": "main.js",
   "scripts": {
+    "icones": "node icones-switch.js",
     "copiar": "node copiar.js",
     "start": "npm run copiar && electron .",
     "linux": "npm run copiar && electron-builder --linux AppImage deb --x64 --publish never",
@@ -21,6 +22,9 @@
     "artifactName": "Escritor-${version}-${os}-${arch}.${ext}",
     "files": [
       "main.js",
+      "preload.js",
+      "icone.js",
+      "icones/**/*",
       "app/**/*"
     ],
     "fileAssociations": [

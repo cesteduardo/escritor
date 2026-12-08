@@ -1,10 +1,11 @@
 /* Escritor para Linux e Windows: uma janela do Electron em volta do mesmo
    aplicativo web. As notas ficam guardadas no próprio aplicativo, separadas
    das do navegador. */
-const { app, BrowserWindow, shell, Menu, protocol, net } = require('electron');
+const { app, BrowserWindow, shell, Menu, protocol, net, ipcMain } = require('electron');
 const { pathToFileURL } = require('url');
 const path = require('path');
 const fs = require('fs');
+const icone = require('./icone');
 
 /* O aplicativo é servido por app://escritor/ e não por file://: com file:// o
    Chromium não deixa abrir o Web Worker do corretor ortográfico. */
@@ -35,10 +36,10 @@ function criarJanela() {
   janela = new BrowserWindow({
     width: 1200, height: 860, minWidth: 360, minHeight: 480,
     title: 'Escritor',
-    icon: path.join(__dirname, 'app', 'icons', process.platform === 'win32' ? 'icon.ico' : 'icon-512.png'),
+    icon: icone.imagem(icone.atual()),
     backgroundColor: '#ffffff',
     autoHideMenuBar: true,
-    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false }
+    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false, preload: path.join(__dirname, 'preload.js') }
   });
   Menu.setApplicationMenu(null);
   janela.loadURL('app://escritor/index.html');
@@ -54,7 +55,19 @@ function criarJanela() {
   janela.on('closed', () => { janela = null; });
 }
 
-if (!app.requestSingleInstanceLock()) {
+/* escritor --icone=vermelho: troca o ícone sem abrir a janela (é o que o
+   instalar-linux.sh usa para deixar o atalho pronto) */
+const pedidoDeIcone = process.argv.find((a) => a.startsWith('--icone='));
+
+ipcMain.handle('icone:atual', () => ({ atual: icone.atual(), opcoes: icone.OPCOES }));
+ipcMain.handle('icone:trocar', (_e, id) => icone.trocar(id, janela));
+
+if (pedidoDeIcone) {
+  app.whenReady().then(() => {
+    try { icone.trocar(pedidoDeIcone.slice(8)); console.log('ícone:', icone.atual()); app.exit(0); }
+    catch (e) { console.error(e.message, '\nopções:', icone.OPCOES.join(', ')); app.exit(1); }
+  });
+} else if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   arquivosPendentes.push(...arquivosDosArgumentos(process.argv));
@@ -70,6 +83,7 @@ if (!app.requestSingleInstanceLock()) {
       return net.fetch(pathToFileURL(alvo).toString());
     });
     criarJanela();
+    icone.conferir();
   });
   app.on('window-all-closed', () => app.quit());
 }
